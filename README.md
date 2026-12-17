@@ -44,7 +44,7 @@ python main.py --frozen_snn  # froze the SNN, train the brain decoder only
 python main.py --eval  # froze both the SNN and the brain decoder, for evaluation
 ```
 
-## 🌟 Training Trivia, Checkpoint, and Reproduction
+## 🌟 Training Tips, Checkpoint, and Reproduction
 
 First, unfreeze the ANN and freeze the SNN. Train the foundation model, CBraMod, to a good level of performance, say, around 90% of their reported best performance.
 
