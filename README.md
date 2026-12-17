@@ -44,6 +44,25 @@ python main.py --frozen_snn  # froze the SNN, train the brain decoder only
 python main.py --eval  # froze both the SNN and the brain decoder, for evaluation
 ```
 
+## 🌟 Training Trivia, Checkpoint, and Reproduction
+
+First, unfreeze the ANN and freeze the SNN. Train the foundation model, CBraMod, to a good level of performance, say, around 90% of their reported best performance.
+
+Second, freeze the ANN and unfreeze the SNN. Train the SNN to learn good segmentation points or good initial parameter values. Now the model's performance might be better.
+
+Third, try to unfreeze the ANN and the SNN simultaneously to push the model toward optimality. Maybe a lower learning rate would help.
+
+Fourth, if the third step degrades performance, alternately unfreezing one model and freezing the other might help. It feels like going up the stairs, one step at a time.
+
+Fifth, adaptively adjusting the learning rate to control the magnitude of parameter updates is important.
+
+> Hence, S3 at least reaches the performance of CBraMod.
+
+All checkpoints can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1d-V8FeCPh5eD2wslFmeCTq7N2Cwl46DA?usp=drive_link). 
+
+In the `main.py`, activating `--eval` would freeze all parameters and implement for one epoch to produce output metrics. Remember to load checkpoints by `--ckpt_snn` and `--ckpt_ann`.
+
+
 
 
 ## 📄 Citation
